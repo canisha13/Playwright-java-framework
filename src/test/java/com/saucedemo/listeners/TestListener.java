@@ -1,16 +1,14 @@
 package com.saucedemo.listeners;
 
 import com.microsoft.playwright.Page;
-import com.microsoft.playwright.Tracing;
 import com.saucedemo.reporting.ExtentReportManager;
 import com.saucedemo.tests.BaseTest;
 import com.saucedemo.utils.ArtifactPaths;
-import io.qameta.allure.Allure;
-import org.testng.*;
+import org.testng.ITestListener;
+import org.testng.ITestResult;
 
-import java.io.*;
-import java.nio.file.*;
-import java.time.*;
+import java.nio.file.Path;
+import java.time.LocalDateTime;
 
 public final class TestListener implements ITestListener {
 
@@ -37,24 +35,22 @@ public final class TestListener implements ITestListener {
 
             Page page = test.manager.page();
 
-            page.screenshot(new Page.ScreenshotOptions()
-                    .setPath(screenshot)
-                    .setFullPage(true));
+            page.screenshot(
+                    new Page.ScreenshotOptions()
+                            .setPath(screenshot)
+                            .setFullPage(true)
+            );
 
             ExtentReportManager.current().fail(result.getThrowable());
+
             ExtentReportManager.current()
-                    .addScreenCaptureFromPath(screenshot.toString());
-
-            try (InputStream in = Files.newInputStream(screenshot)) {
-                Allure.addAttachment(
-                        "Failure screenshot",
-                        "image/png",
-                        in,
-                        ".png");
-            }
-
+                    .addScreenCaptureFromPath(
+                            "../screenshots/" + screenshot.getFileName()
+                    );
 
         } catch (Exception e) {
+
+            e.printStackTrace();
 
             ExtentReportManager.current()
                     .warning("Evidence capture failed: " + e.getMessage());
