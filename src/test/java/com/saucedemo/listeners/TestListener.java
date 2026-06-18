@@ -53,11 +53,6 @@ public final class TestListener implements ITestListener {
                         ".png");
             }
 
-            Path trace = ArtifactPaths.traces()
-                    .resolve(result.getName() + "-" + stamp + ".zip");
-
-            test.manager.context().tracing().stop(
-                    new Tracing.StopOptions().setPath(trace));
 
         } catch (Exception e) {
 
