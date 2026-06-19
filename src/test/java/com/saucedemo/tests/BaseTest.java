@@ -70,7 +70,7 @@ public abstract class BaseTest {
                                 .setFullPage(true)
                 );
 
-         //       System.out.println("########## ATTACHING SCREENSHOT ##########");
+     
 
                 Allure.addAttachment(
                         "Failure Screenshot",
@@ -120,7 +120,6 @@ public abstract class BaseTest {
                     && tracePath != null
                     && Files.exists(tracePath)) {
 
-            //	System.out.println("########## ATTACHING TRACE ##########");
 
                 try (InputStream in = Files.newInputStream(tracePath)) {
 

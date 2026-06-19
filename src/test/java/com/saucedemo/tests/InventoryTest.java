@@ -31,4 +31,28 @@ public class InventoryTest extends BaseTest {
                 )
         );
     }
+
+    @Test(description = "Negative test to demonstrate failure evidence")
+    @Story("Negative cart validation")
+    public void wrongProductShouldFail() {
+
+        loginPage.open(config.baseUrl());
+
+        loginPage.login(
+                config.username(),
+                config.password()
+        );
+
+        inventoryPage.addProductToCart(
+                "Sauce Labs Backpack"
+        );
+
+        inventoryPage.openCart();
+
+        Assert.assertTrue(
+                cartPage.containsProduct(
+                        "Sauce Labs Bike Light"
+                )
+        );
+    }
 }
