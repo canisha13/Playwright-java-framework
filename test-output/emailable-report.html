@@ -8,31 +8,14 @@
 <body>
 <table>
 <tr><th>Test</th><th># Passed</th><th># Skipped</th><th># Retried</th><th># Failed</th><th>Time (ms)</th><th>Included Groups</th><th>Excluded Groups</th></tr>
-<tr><th colspan="8">Playwright Suite</th></tr>
-<tr><td><a href="#t0">SauceDemo Tests</a></td><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num attn">1</td><td class="num">27,255</td><td></td><td></td></tr>
+<tr><th colspan="8">Default suite</th></tr>
+<tr><td><a href="#t0">Default test</a></td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">19,147</td><td></td><td></td></tr>
 </table>
-<table id='summary'><thead><tr><th>Class</th><th>Method</th><th>Start</th><th>Time (ms)</th></tr></thead><tbody><tr><th colspan="4">Playwright Suite</th></tr></tbody><tbody id="t0"><tr><th colspan="4">SauceDemo Tests &#8212; failed</th></tr><tr class="failedeven"><td rowspan="1">com.saucedemo.tests.LoginTest</td><td><a href="#m0">invalidPasswordShouldFail</a></td><td rowspan="1">1781862553591</td><td rowspan="1">5732</td></tr><tr><th colspan="4">SauceDemo Tests &#8212; passed</th></tr><tr class="passedeven"><td rowspan="1">com.saucedemo.tests.InventoryTest</td><td><a href="#m1">userCanAddProductToCart</a></td><td rowspan="1">1781862566517</td><td rowspan="1">813</td></tr><tr class="passedodd"><td rowspan="3">com.saucedemo.tests.LoginTest</td><td><a href="#m2">invalidUsernameCannotLogin</a></td><td rowspan="1">1781862561204</td><td rowspan="1">632</td></tr><tr class="passedodd"><td><a href="#m3">lockedOutUserCannotLogin</a></td><td rowspan="1">1781862562907</td><td rowspan="1">653</td></tr><tr class="passedodd"><td><a href="#m4">validUserCanLogIn</a></td><td rowspan="1">1781862564695</td><td rowspan="1">674</td></tr><tr class="passedeven"><td rowspan="1">com.saucedemo.tests.LogoutTest</td><td><a href="#m5">userCanLogout</a></td><td rowspan="1">1781862568437</td><td rowspan="1">1651</td></tr></tbody>
+<table id='summary'><thead><tr><th>Class</th><th>Method</th><th>Start</th><th>Time (ms)</th></tr></thead><tbody><tr><th colspan="4">Default suite</th></tr></tbody><tbody id="t0"><tr><th colspan="4">Default test &#8212; passed</th></tr><tr class="passedeven"><td rowspan="4">com.saucedemo.tests.LoginTest</td><td><a href="#m0">invalidPasswordShouldFail</a></td><td rowspan="1">1781865448367</td><td rowspan="1">833</td></tr><tr class="passedeven"><td><a href="#m1">invalidUsernameCannotLogin</a></td><td rowspan="1">1781865450565</td><td rowspan="1">662</td></tr><tr class="passedeven"><td><a href="#m2">lockedOutUserCannotLogin</a></td><td rowspan="1">1781865452411</td><td rowspan="1">588</td></tr><tr class="passedeven"><td><a href="#m3">validUserCanLogIn</a></td><td rowspan="1">1781865454284</td><td rowspan="1">688</td></tr></tbody>
 </table>
-<h2>SauceDemo Tests</h2><h3 id="m0">com.saucedemo.tests.LoginTest#invalidPasswordShouldFail</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">org.opentest4j.AssertionFailedError: Page URL expected to match regex: inventory.html
-Received: https://www.saucedemo.com/
-
-Call log:
-  - Locator.expect with timeout 5000ms
-  - waiting for locator(&quot;:root&quot;)
-    9 × locator resolved to &lt;html lang=&quot;en&quot;&gt;…&lt;/html&gt;
-      - unexpected value &quot;https://www.saucedemo.com/&quot;
-	at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:74)
-	at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:50)
-	at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:42)
-	at com.microsoft.playwright.impl.PageAssertionsImpl.hasURL(PageAssertionsImpl.java:68)
-	at com.microsoft.playwright.assertions.PageAssertions.hasURL(PageAssertions.java:181)
-	at com.saucedemo.tests.LoginTest.invalidPasswordShouldFail(LoginTest.java:51)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
-... Removed 25 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
-<h3 id="m1">com.saucedemo.tests.InventoryTest#userCanAddProductToCart</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
-<h3 id="m2">com.saucedemo.tests.LoginTest#invalidUsernameCannotLogin</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
-<h3 id="m3">com.saucedemo.tests.LoginTest#lockedOutUserCannotLogin</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
-<h3 id="m4">com.saucedemo.tests.LoginTest#validUserCanLogIn</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
-<h3 id="m5">com.saucedemo.tests.LogoutTest#userCanLogout</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h2>Default test</h2><h3 id="m0">com.saucedemo.tests.LoginTest#invalidPasswordShouldFail</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m1">com.saucedemo.tests.LoginTest#invalidUsernameCannotLogin</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m2">com.saucedemo.tests.LoginTest#lockedOutUserCannotLogin</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m3">com.saucedemo.tests.LoginTest#validUserCanLogIn</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
 </body>
 </html>

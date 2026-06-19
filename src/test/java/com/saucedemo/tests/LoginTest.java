@@ -48,7 +48,9 @@ public final class LoginTest extends BaseTest {
                 "wrong_password"
         );
         assertThat(manager.page())
-                .hasURL(java.util.regex.Pattern.compile("inventory.html"));
+        .hasURL(
+                java.util.regex.Pattern.compile("inventory.html")
+        );
     }
     
   
