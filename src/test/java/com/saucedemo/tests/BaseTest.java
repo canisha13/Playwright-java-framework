@@ -9,6 +9,9 @@ import org.testng.ITestResult;
 import org.testng.annotations.*;
 
 import java.io.ByteArrayInputStream;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 public abstract class BaseTest {
 
@@ -29,7 +32,16 @@ public abstract class BaseTest {
     @AfterMethod(alwaysRun = true)
     public void tearDown(ITestResult result) {
 
+        Path videoPath = null;
+
         try {
+
+            if (manager != null
+                    && manager.page() != null
+                    && manager.page().video() != null) {
+
+                videoPath = manager.page().video().path();
+            }
 
             if (result.getStatus() == ITestResult.FAILURE
                     && manager != null) {
@@ -55,6 +67,27 @@ public abstract class BaseTest {
 
         if (manager != null) {
             manager.stop();
+        }
+
+        try {
+
+            if (result.getStatus() == ITestResult.FAILURE
+                    && videoPath != null
+                    && Files.exists(videoPath)) {
+
+                try (InputStream in = Files.newInputStream(videoPath)) {
+
+                    Allure.addAttachment(
+                            "Failure Video",
+                            "video/webm",
+                            in,
+                            ".webm"
+                    );
+                }
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
         }
 
         ExtentReportManager.flush();

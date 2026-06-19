@@ -62,6 +62,11 @@ public final class PlaywrightManager {
     }
 
     public void stop() {
+
+        if (page != null && page.video() != null) {
+            System.out.println("Video object exists");
+        }
+
         if (context != null) {
             context.close();
         }
