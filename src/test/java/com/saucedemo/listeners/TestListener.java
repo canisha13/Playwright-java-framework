@@ -35,18 +35,21 @@ public final class TestListener implements ITestListener {
 
             Page page = test.manager.page();
 
-            page.screenshot(
-                    new Page.ScreenshotOptions()
-                            .setPath(screenshot)
-                            .setFullPage(true)
-            );
+            if (page != null) {
+
+                page.screenshot(
+                        new Page.ScreenshotOptions()
+                                .setPath(screenshot)
+                                .setFullPage(true)
+                );
+
+                ExtentReportManager.current()
+                        .addScreenCaptureFromPath(
+                                "../screenshots/" + screenshot.getFileName()
+                        );
+            }
 
             ExtentReportManager.current().fail(result.getThrowable());
-
-            ExtentReportManager.current()
-                    .addScreenCaptureFromPath(
-                            "../screenshots/" + screenshot.getFileName()
-                    );
 
         } catch (Exception e) {
 

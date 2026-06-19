@@ -8,6 +8,8 @@
     <test name="SauceDemo Tests">
         <classes>
             <class name="com.saucedemo.tests.LoginTest"/>
+            <class name="com.saucedemo.tests.InventoryTest"/>
+            <class name="com.saucedemo.tests.LogoutTest"/>
         </classes>
     </test>
 

@@ -47,8 +47,6 @@ public final class LoginTest extends BaseTest {
                 config.username(),
                 "wrong_password"
         );
-
-        // This assertion is intentionally wrong
         assertThat(manager.page())
                 .hasURL(java.util.regex.Pattern.compile("inventory.html"));
     }
@@ -76,7 +74,7 @@ public final class LoginTest extends BaseTest {
     
 
     @Test(description = "Locked out user cannot log in")
-    @Story("Locked user")
+    @Story("Locked out user")
     public void lockedOutUserCannotLogin() {
 
         LoginPage loginPage = new LoginPage(manager.page());

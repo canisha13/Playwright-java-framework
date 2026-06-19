@@ -1,32 +1,174 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="2" passed="2" failed="0" skipped="0">
+<testng-results ignored="0" total="6" passed="5" failed="1" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2026-06-18T13:56:07 BST" name="Playwright Suite" finished-at="2026-06-18T13:56:28 BST" duration-ms="20582">
+  <suite started-at="2026-06-19T10:49:03 BST" name="Playwright Suite" finished-at="2026-06-19T10:49:30 BST" duration-ms="27255">
     <groups>
     </groups>
-    <test started-at="2026-06-18T13:56:07 BST" name="SauceDemo Tests" finished-at="2026-06-18T13:56:28 BST" duration-ms="20582">
-      <class name="com.saucedemo.tests.LoginTest">
-        <test-method is-config="true" signature="setUp(java.lang.reflect.Method)[pri:0, instance:com.saucedemo.tests.LoginTest@4b8d604b]" started-at="2026-06-18T13:56:07 BST" name="setUp" finished-at="2026-06-18T13:56:22 BST" duration-ms="15060" status="PASS">
+    <test started-at="2026-06-19T10:49:03 BST" name="SauceDemo Tests" finished-at="2026-06-19T10:49:30 BST" duration-ms="27255">
+      <class name="com.saucedemo.tests.InventoryTest">
+        <test-method is-config="true" signature="setUp(java.lang.reflect.Method)[pri:0, instance:com.saucedemo.tests.InventoryTest@1500b2f3]" started-at="2026-06-19T10:49:25 BST" name="setUp" finished-at="2026-06-19T10:49:26 BST" duration-ms="830" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[public void com.saucedemo.tests.LoginTest.invalidPasswordCannotLogin()]]>
+                <![CDATA[public void com.saucedemo.tests.InventoryTest.userCanAddProductToCart()]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="invalidPasswordCannotLogin()[pri:0, instance:com.saucedemo.tests.LoginTest@4b8d604b]" started-at="2026-06-18T13:56:22 BST" name="invalidPasswordCannotLogin" description="User cannot log in with invalid password" finished-at="2026-06-18T13:56:23 BST" duration-ms="1084" status="PASS">
+        <test-method signature="userCanAddProductToCart()[pri:0, instance:com.saucedemo.tests.InventoryTest@1500b2f3]" started-at="2026-06-19T10:49:26 BST" name="userCanAddProductToCart" description="User can add a product to the cart" finished-at="2026-06-19T10:49:27 BST" duration-ms="813" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- invalidPasswordCannotLogin -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.saucedemo.tests.LoginTest@4b8d604b]" started-at="2026-06-18T13:56:23 BST" name="tearDown" finished-at="2026-06-18T13:56:24 BST" duration-ms="951" status="PASS">
+        </test-method> <!-- userCanAddProductToCart -->
+        <test-method is-config="true" signature="tearDown(org.testng.ITestResult)[pri:0, instance:com.saucedemo.tests.InventoryTest@1500b2f3]" started-at="2026-06-19T10:49:27 BST" name="tearDown" finished-at="2026-06-19T10:49:27 BST" duration-ms="297" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=userCanAddProductToCart status=SUCCESS method=InventoryTest.userCanAddProductToCart()[pri:0, instance:com.saucedemo.tests.InventoryTest@1500b2f3] output={null}]]]>
+              </value>
+            </param>
+          </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp(java.lang.reflect.Method)[pri:0, instance:com.saucedemo.tests.LoginTest@4b8d604b]" started-at="2026-06-18T13:56:24 BST" name="setUp" finished-at="2026-06-18T13:56:26 BST" duration-ms="1407" status="PASS">
+      </class> <!-- com.saucedemo.tests.InventoryTest -->
+      <class name="com.saucedemo.tests.LoginTest">
+        <test-method is-config="true" signature="setUp(java.lang.reflect.Method)[pri:0, instance:com.saucedemo.tests.LoginTest@14fc5f04]" started-at="2026-06-19T10:49:03 BST" name="setUp" finished-at="2026-06-19T10:49:13 BST" duration-ms="10254" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void com.saucedemo.tests.LoginTest.invalidPasswordShouldFail()]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="invalidPasswordShouldFail()[pri:0, instance:com.saucedemo.tests.LoginTest@14fc5f04]" started-at="2026-06-19T10:49:13 BST" name="invalidPasswordShouldFail" description="User should not be able to login with invalid password" finished-at="2026-06-19T10:49:19 BST" duration-ms="5732" status="FAIL">
+          <exception class="org.opentest4j.AssertionFailedError">
+            <message>
+              <![CDATA[Page URL expected to match regex: inventory.html
+Received: https://www.saucedemo.com/
+
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for locator(":root")
+    9 × locator resolved to <html lang="en">…</html>
+      - unexpected value "https://www.saucedemo.com/"]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.opentest4j.AssertionFailedError: Page URL expected to match regex: inventory.html
+Received: https://www.saucedemo.com/
+
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for locator(":root")
+    9 × locator resolved to <html lang="en">…</html>
+      - unexpected value "https://www.saucedemo.com/"
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:74)
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:50)
+at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:42)
+at com.microsoft.playwright.impl.PageAssertionsImpl.hasURL(PageAssertionsImpl.java:68)
+at com.microsoft.playwright.assertions.PageAssertions.hasURL(PageAssertions.java:181)
+at com.saucedemo.tests.LoginTest.invalidPasswordShouldFail(LoginTest.java:51)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:741)
+at org.testng.TestRunner.run(TestRunner.java:616)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.opentest4j.AssertionFailedError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- invalidPasswordShouldFail -->
+        <test-method is-config="true" signature="tearDown(org.testng.ITestResult)[pri:0, instance:com.saucedemo.tests.LoginTest@14fc5f04]" started-at="2026-06-19T10:49:19 BST" name="tearDown" finished-at="2026-06-19T10:49:20 BST" duration-ms="904" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=invalidPasswordShouldFail status=FAILURE method=LoginTest.invalidPasswordShouldFail()[pri:0, instance:com.saucedemo.tests.LoginTest@14fc5f04] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp(java.lang.reflect.Method)[pri:0, instance:com.saucedemo.tests.LoginTest@14fc5f04]" started-at="2026-06-19T10:49:20 BST" name="setUp" finished-at="2026-06-19T10:49:21 BST" duration-ms="767" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void com.saucedemo.tests.LoginTest.invalidUsernameCannotLogin()]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="invalidUsernameCannotLogin()[pri:0, instance:com.saucedemo.tests.LoginTest@14fc5f04]" started-at="2026-06-19T10:49:21 BST" name="invalidUsernameCannotLogin" description="User cannot log in with invalid username" finished-at="2026-06-19T10:49:21 BST" duration-ms="632" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- invalidUsernameCannotLogin -->
+        <test-method is-config="true" signature="tearDown(org.testng.ITestResult)[pri:0, instance:com.saucedemo.tests.LoginTest@14fc5f04]" started-at="2026-06-19T10:49:21 BST" name="tearDown" finished-at="2026-06-19T10:49:22 BST" duration-ms="242" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=invalidUsernameCannotLogin status=SUCCESS method=LoginTest.invalidUsernameCannotLogin()[pri:0, instance:com.saucedemo.tests.LoginTest@14fc5f04] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp(java.lang.reflect.Method)[pri:0, instance:com.saucedemo.tests.LoginTest@14fc5f04]" started-at="2026-06-19T10:49:22 BST" name="setUp" finished-at="2026-06-19T10:49:22 BST" duration-ms="817" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void com.saucedemo.tests.LoginTest.lockedOutUserCannotLogin()]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="lockedOutUserCannotLogin()[pri:0, instance:com.saucedemo.tests.LoginTest@14fc5f04]" started-at="2026-06-19T10:49:22 BST" name="lockedOutUserCannotLogin" description="Locked out user cannot log in" finished-at="2026-06-19T10:49:23 BST" duration-ms="653" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- lockedOutUserCannotLogin -->
+        <test-method is-config="true" signature="tearDown(org.testng.ITestResult)[pri:0, instance:com.saucedemo.tests.LoginTest@14fc5f04]" started-at="2026-06-19T10:49:23 BST" name="tearDown" finished-at="2026-06-19T10:49:23 BST" duration-ms="337" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=lockedOutUserCannotLogin status=SUCCESS method=LoginTest.lockedOutUserCannotLogin()[pri:0, instance:com.saucedemo.tests.LoginTest@14fc5f04] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp(java.lang.reflect.Method)[pri:0, instance:com.saucedemo.tests.LoginTest@14fc5f04]" started-at="2026-06-19T10:49:23 BST" name="setUp" finished-at="2026-06-19T10:49:24 BST" duration-ms="789" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -37,15 +179,50 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="validUserCanLogIn()[pri:0, instance:com.saucedemo.tests.LoginTest@4b8d604b]" started-at="2026-06-18T13:56:26 BST" name="validUserCanLogIn" description="A valid user can log in" finished-at="2026-06-18T13:56:27 BST" duration-ms="1203" status="PASS">
+        <test-method signature="validUserCanLogIn()[pri:0, instance:com.saucedemo.tests.LoginTest@14fc5f04]" started-at="2026-06-19T10:49:24 BST" name="validUserCanLogIn" description="A valid user can log in" finished-at="2026-06-19T10:49:25 BST" duration-ms="674" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- validUserCanLogIn -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.saucedemo.tests.LoginTest@4b8d604b]" started-at="2026-06-18T13:56:27 BST" name="tearDown" finished-at="2026-06-18T13:56:28 BST" duration-ms="517" status="PASS">
+        <test-method is-config="true" signature="tearDown(org.testng.ITestResult)[pri:0, instance:com.saucedemo.tests.LoginTest@14fc5f04]" started-at="2026-06-19T10:49:25 BST" name="tearDown" finished-at="2026-06-19T10:49:25 BST" duration-ms="306" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=validUserCanLogIn status=SUCCESS method=LoginTest.validUserCanLogIn()[pri:0, instance:com.saucedemo.tests.LoginTest@14fc5f04] output={null}]]]>
+              </value>
+            </param>
+          </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
       </class> <!-- com.saucedemo.tests.LoginTest -->
+      <class name="com.saucedemo.tests.LogoutTest">
+        <test-method is-config="true" signature="setUp(java.lang.reflect.Method)[pri:0, instance:com.saucedemo.tests.LogoutTest@7eecb5b8]" started-at="2026-06-19T10:49:27 BST" name="setUp" finished-at="2026-06-19T10:49:28 BST" duration-ms="802" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void com.saucedemo.tests.LogoutTest.userCanLogout()]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="userCanLogout()[pri:0, instance:com.saucedemo.tests.LogoutTest@7eecb5b8]" started-at="2026-06-19T10:49:28 BST" name="userCanLogout" description="User can logout successfully" finished-at="2026-06-19T10:49:30 BST" duration-ms="1651" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- userCanLogout -->
+        <test-method is-config="true" signature="tearDown(org.testng.ITestResult)[pri:0, instance:com.saucedemo.tests.LogoutTest@7eecb5b8]" started-at="2026-06-19T10:49:30 BST" name="tearDown" finished-at="2026-06-19T10:49:30 BST" duration-ms="310" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=userCanLogout status=SUCCESS method=LogoutTest.userCanLogout()[pri:0, instance:com.saucedemo.tests.LogoutTest@7eecb5b8] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- com.saucedemo.tests.LogoutTest -->
     </test> <!-- SauceDemo Tests -->
   </suite> <!-- Playwright Suite -->
 </testng-results>

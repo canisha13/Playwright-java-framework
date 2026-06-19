@@ -25,7 +25,7 @@
       <span class="top-banner-title-font">Test results</span>
       <button id="button" class="button">Switch Retro Theme</button> <!-- button -->
       <br/>
-      <span class="top-banner-font-1">1 suite</span>
+      <span class="top-banner-font-1">1 suite, 1 failed test</span>
     </div> <!-- top-banner-root -->
     <div class="navigator-root">
       <div class="navigator-suite-header">
@@ -39,7 +39,7 @@
         <div class="rounded-window">
           <div class="suite-header light-rounded-window-top">
             <a href="#" panel-name="suite-Playwright_Suite" class="navigator-link">
-              <span class="suite-name border-passed">Playwright Suite</span>
+              <span class="suite-name border-failed">Playwright Suite</span>
             </a> <!-- navigator-link -->
           </div> <!-- suite-header light-rounded-window-top -->
           <div class="navigator-suite-content">
@@ -92,7 +92,21 @@
               <div class="suite-section-content">
                 <ul>
                   <li>
-                    <span class="method-stats">2 methods,   2 passed</span>
+                    <span class="method-stats">6 methods, 1 failed,   5 passed</span>
+                  </li>
+                  <li>
+                    <span class="method-list-title failed">Failed methods</span>
+                    <span class="show-or-hide-methods failed">
+                      <a href="#" panel-name="suite-Playwright_Suite" class="hide-methods failed suite-Playwright_Suite"> (hide)</a> <!-- hide-methods failed suite-Playwright_Suite -->
+                      <a href="#" panel-name="suite-Playwright_Suite" class="show-methods failed suite-Playwright_Suite"> (show)</a> <!-- show-methods failed suite-Playwright_Suite -->
+                    </span>
+                    <div class="method-list-content failed suite-Playwright_Suite">
+                      <span>
+                        <img src="failed.png" width="3%"/>
+                        <a href="#" panel-name="suite-Playwright_Suite" title="com.saucedemo.tests.LoginTest" class="method navigator-link" hash-for-method="invalidPasswordShouldFail">invalidPasswordShouldFail</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                    </div> <!-- method-list-content failed suite-Playwright_Suite -->
                   </li>
                   <li>
                     <span class="method-list-title passed">Passed methods</span>
@@ -103,7 +117,22 @@
                     <div class="method-list-content passed suite-Playwright_Suite">
                       <span>
                         <img src="passed.png" width="3%"/>
-                        <a href="#" panel-name="suite-Playwright_Suite" title="com.saucedemo.tests.LoginTest" class="method navigator-link" hash-for-method="invalidPasswordCannotLogin">invalidPasswordCannotLogin</a> <!-- method navigator-link -->
+                        <a href="#" panel-name="suite-Playwright_Suite" title="com.saucedemo.tests.LoginTest" class="method navigator-link" hash-for-method="invalidUsernameCannotLogin">invalidUsernameCannotLogin</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-Playwright_Suite" title="com.saucedemo.tests.LoginTest" class="method navigator-link" hash-for-method="lockedOutUserCannotLogin">lockedOutUserCannotLogin</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-Playwright_Suite" title="com.saucedemo.tests.InventoryTest" class="method navigator-link" hash-for-method="userCanAddProductToCart">userCanAddProductToCart</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-Playwright_Suite" title="com.saucedemo.tests.LogoutTest" class="method navigator-link" hash-for-method="userCanLogout">userCanLogout</a> <!-- method navigator-link -->
                       </span>
                       <br/>
                       <span>
@@ -123,6 +152,40 @@
     <div class="wrapper">
       <div class="main-panel-root">
         <div panel-name="suite-Playwright_Suite" class="panel Playwright_Suite">
+          <div class="suite-Playwright_Suite-class-failed">
+            <div class="main-panel-header rounded-window-top">
+              <img src="failed.png"/>
+              <span class="class-name">com.saucedemo.tests.LoginTest</span>
+            </div> <!-- main-panel-header rounded-window-top -->
+            <div class="main-panel-content rounded-window-bottom">
+              <div class="method">
+                <div class="method-content">
+                  <a name="invalidPasswordShouldFail">
+                  </a> <!-- invalidPasswordShouldFail -->
+                  <span class="method-name">invalidPasswordShouldFail</span>
+                  <div class="stack-trace">org.opentest4j.AssertionFailedError: Page URL expected to match regex: inventory.html
+Received: https://www.saucedemo.com/
+
+Call log:
+  - Locator.expect with timeout 5000ms
+  - waiting for locator(&quot;:root&quot;)
+    9 × locator resolved to &lt;html lang=&quot;en&quot;&gt;…&lt;/html&gt;
+      - unexpected value &quot;https://www.saucedemo.com/&quot;
+	at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:74)
+	at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:50)
+	at com.microsoft.playwright.impl.AssertionsBase.expectImpl(AssertionsBase.java:42)
+	at com.microsoft.playwright.impl.PageAssertionsImpl.hasURL(PageAssertionsImpl.java:68)
+	at com.microsoft.playwright.assertions.PageAssertions.hasURL(PageAssertions.java:181)
+	at com.saucedemo.tests.LoginTest.invalidPasswordShouldFail(LoginTest.java:51)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+... Removed 25 stack frames
+</div> <!-- stack-trace -->
+                  <em>
+(User should not be able to login with invalid password)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+            </div> <!-- main-panel-content rounded-window-bottom -->
+          </div> <!-- suite-Playwright_Suite-class-failed -->
           <div class="suite-Playwright_Suite-class-passed">
             <div class="main-panel-header rounded-window-top">
               <img src="passed.png"/>
@@ -131,11 +194,20 @@
             <div class="main-panel-content rounded-window-bottom">
               <div class="method">
                 <div class="method-content">
-                  <a name="invalidPasswordCannotLogin">
-                  </a> <!-- invalidPasswordCannotLogin -->
-                  <span class="method-name">invalidPasswordCannotLogin</span>
+                  <a name="invalidUsernameCannotLogin">
+                  </a> <!-- invalidUsernameCannotLogin -->
+                  <span class="method-name">invalidUsernameCannotLogin</span>
                   <em>
-(User cannot log in with invalid password)                  </em>
+(User cannot log in with invalid username)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="lockedOutUserCannotLogin">
+                  </a> <!-- lockedOutUserCannotLogin -->
+                  <span class="method-name">lockedOutUserCannotLogin</span>
+                  <em>
+(Locked out user cannot log in)                  </em>
                 </div> <!-- method-content -->
               </div> <!-- method -->
               <div class="method">
@@ -145,6 +217,40 @@
                   <span class="method-name">validUserCanLogIn</span>
                   <em>
 (A valid user can log in)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+            </div> <!-- main-panel-content rounded-window-bottom -->
+          </div> <!-- suite-Playwright_Suite-class-passed -->
+          <div class="suite-Playwright_Suite-class-passed">
+            <div class="main-panel-header rounded-window-top">
+              <img src="passed.png"/>
+              <span class="class-name">com.saucedemo.tests.LogoutTest</span>
+            </div> <!-- main-panel-header rounded-window-top -->
+            <div class="main-panel-content rounded-window-bottom">
+              <div class="method">
+                <div class="method-content">
+                  <a name="userCanLogout">
+                  </a> <!-- userCanLogout -->
+                  <span class="method-name">userCanLogout</span>
+                  <em>
+(User can logout successfully)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+            </div> <!-- main-panel-content rounded-window-bottom -->
+          </div> <!-- suite-Playwright_Suite-class-passed -->
+          <div class="suite-Playwright_Suite-class-passed">
+            <div class="main-panel-header rounded-window-top">
+              <img src="passed.png"/>
+              <span class="class-name">com.saucedemo.tests.InventoryTest</span>
+            </div> <!-- main-panel-header rounded-window-top -->
+            <div class="main-panel-content rounded-window-bottom">
+              <div class="method">
+                <div class="method-content">
+                  <a name="userCanAddProductToCart">
+                  </a> <!-- userCanAddProductToCart -->
+                  <span class="method-name">userCanAddProductToCart</span>
+                  <em>
+(User can add a product to the cart)                  </em>
                 </div> <!-- method-content -->
               </div> <!-- method -->
             </div> <!-- main-panel-content rounded-window-bottom -->
@@ -165,6 +271,8 @@
   &lt;test thread-count=&quot;5&quot; name=&quot;SauceDemo Tests&quot;&gt;
     &lt;classes&gt;
       &lt;class name=&quot;com.saucedemo.tests.LoginTest&quot;/&gt;
+      &lt;class name=&quot;com.saucedemo.tests.InventoryTest&quot;/&gt;
+      &lt;class name=&quot;com.saucedemo.tests.LogoutTest&quot;/&gt;
     &lt;/classes&gt;
   &lt;/test&gt; &lt;!-- SauceDemo Tests --&gt;
 &lt;/suite&gt; &lt;!-- Playwright Suite --&gt;
@@ -178,7 +286,7 @@
           <div class="main-panel-content rounded-window-bottom">
             <ul>
               <li>
-                <span class="test-name">SauceDemo Tests (1 class)</span>
+                <span class="test-name">SauceDemo Tests (3 classes)</span>
               </li>
             </ul>
           </div> <!-- main-panel-content rounded-window-bottom -->
@@ -204,20 +312,36 @@ data.addColumn('number', 'Number');
 data.addColumn('string', 'Method');
 data.addColumn('string', 'Class');
 data.addColumn('number', 'Time (ms)');
-data.addRows(2);
+data.addRows(6);
 data.setCell(0, 0, 0)
-data.setCell(0, 1, 'validUserCanLogIn')
+data.setCell(0, 1, 'invalidPasswordShouldFail')
 data.setCell(0, 2, 'com.saucedemo.tests.LoginTest')
-data.setCell(0, 3, 1203);
+data.setCell(0, 3, 5732);
 data.setCell(1, 0, 1)
-data.setCell(1, 1, 'invalidPasswordCannotLogin')
-data.setCell(1, 2, 'com.saucedemo.tests.LoginTest')
-data.setCell(1, 3, 1084);
+data.setCell(1, 1, 'userCanLogout')
+data.setCell(1, 2, 'com.saucedemo.tests.LogoutTest')
+data.setCell(1, 3, 1651);
+data.setCell(2, 0, 2)
+data.setCell(2, 1, 'userCanAddProductToCart')
+data.setCell(2, 2, 'com.saucedemo.tests.InventoryTest')
+data.setCell(2, 3, 813);
+data.setCell(3, 0, 3)
+data.setCell(3, 1, 'validUserCanLogIn')
+data.setCell(3, 2, 'com.saucedemo.tests.LoginTest')
+data.setCell(3, 3, 674);
+data.setCell(4, 0, 4)
+data.setCell(4, 1, 'lockedOutUserCannotLogin')
+data.setCell(4, 2, 'com.saucedemo.tests.LoginTest')
+data.setCell(4, 3, 653);
+data.setCell(5, 0, 5)
+data.setCell(5, 1, 'invalidUsernameCannotLogin')
+data.setCell(5, 2, 'com.saucedemo.tests.LoginTest')
+data.setCell(5, 3, 632);
 window.suiteTableData['Playwright_Suite']= { tableData: data, tableDiv: 'times-div-Playwright_Suite'}
 return data;
 }
               </script>
-              <span class="suite-total-time">Total running time: 2 seconds</span>
+              <span class="suite-total-time">Total running time: 10 seconds</span>
               <div id="times-div-Playwright_Suite">
               </div> <!-- times-div-Playwright_Suite -->
             </div> <!-- times-div -->
@@ -245,28 +369,84 @@ return data;
             <div class="chronological-class">
               <div class="chronological-class-name">com.saucedemo.tests.LoginTest</div> <!-- chronological-class-name -->
               <div class="configuration-method before">
-                <span class="method-name">setUp(public void com.saucedemo.tests.LoginTest.invalidPasswordCannotLogin())</span>
+                <span class="method-name">setUp(public void com.saucedemo.tests.LoginTest.invalidPasswordShouldFail())</span>
                 <span class="method-start">0 ms</span>
               </div> <!-- configuration-method before -->
               <div class="test-method">
-                <span class="method-name">invalidPasswordCannotLogin</span>
-                <span class="method-start">15271 ms</span>
+                <img src="failed.png">
+                </img>
+                <span class="method-name">invalidPasswordShouldFail</span>
+                <span class="method-start">10394 ms</span>
               </div> <!-- test-method -->
               <div class="configuration-method after">
-                <span class="method-name">tearDown</span>
-                <span class="method-start">16436 ms</span>
+                <span class="method-name">tearDown([TestResult name=invalidPasswordShouldFail status=FAILURE method=LoginTest.invalidPasswordShouldFail...)</span>
+                <span class="method-start">16328 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method before">
+                <span class="method-name">setUp(public void com.saucedemo.tests.LoginTest.invalidUsernameCannotLogin())</span>
+                <span class="method-start">17236 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">invalidUsernameCannotLogin</span>
+                <span class="method-start">18007 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">tearDown([TestResult name=invalidUsernameCannotLogin status=SUCCESS method=LoginTest.invalidUsernameCannotLog...)</span>
+                <span class="method-start">18647 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method before">
+                <span class="method-name">setUp(public void com.saucedemo.tests.LoginTest.lockedOutUserCannotLogin())</span>
+                <span class="method-start">18890 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">lockedOutUserCannotLogin</span>
+                <span class="method-start">19710 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">tearDown([TestResult name=lockedOutUserCannotLogin status=SUCCESS method=LoginTest.lockedOutUserCannotLogin()...)</span>
+                <span class="method-start">20368 ms</span>
               </div> <!-- configuration-method after -->
               <div class="configuration-method before">
                 <span class="method-name">setUp(public void com.saucedemo.tests.LoginTest.validUserCanLogIn())</span>
-                <span class="method-start">17397 ms</span>
+                <span class="method-start">20706 ms</span>
               </div> <!-- configuration-method before -->
               <div class="test-method">
                 <span class="method-name">validUserCanLogIn</span>
-                <span class="method-start">18806 ms</span>
+                <span class="method-start">21498 ms</span>
               </div> <!-- test-method -->
               <div class="configuration-method after">
-                <span class="method-name">tearDown</span>
-                <span class="method-start">20017 ms</span>
+                <span class="method-name">tearDown([TestResult name=validUserCanLogIn status=SUCCESS method=LoginTest.validUserCanLogIn()[pri:0, instan...)</span>
+                <span class="method-start">22177 ms</span>
+              </div> <!-- configuration-method after -->
+            </div> <!-- chronological-class -->
+            <div class="chronological-class">
+              <div class="chronological-class-name">com.saucedemo.tests.InventoryTest</div> <!-- chronological-class-name -->
+              <div class="configuration-method before">
+                <span class="method-name">setUp(public void com.saucedemo.tests.InventoryTest.userCanAddProductToCart())</span>
+                <span class="method-start">22484 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">userCanAddProductToCart</span>
+                <span class="method-start">23320 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">tearDown([TestResult name=userCanAddProductToCart status=SUCCESS method=InventoryTest.userCanAddProductToCart...)</span>
+                <span class="method-start">24137 ms</span>
+              </div> <!-- configuration-method after -->
+            </div> <!-- chronological-class -->
+            <div class="chronological-class">
+              <div class="chronological-class-name">com.saucedemo.tests.LogoutTest</div> <!-- chronological-class-name -->
+              <div class="configuration-method before">
+                <span class="method-name">setUp(public void com.saucedemo.tests.LogoutTest.userCanLogout())</span>
+                <span class="method-start">24436 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">userCanLogout</span>
+                <span class="method-start">25240 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">tearDown([TestResult name=userCanLogout status=SUCCESS method=LogoutTest.userCanLogout()[pri:0, instance:com....)</span>
+                <span class="method-start">26901 ms</span>
               </div> <!-- configuration-method after -->
           </div> <!-- main-panel-content rounded-window-bottom -->
         </div> <!-- panel -->
