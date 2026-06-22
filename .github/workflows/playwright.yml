@@ -22,9 +22,9 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Install Playwright Browsers
-  run: mvn exec:java -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install"
-
+		  - name: Install Playwright Browsers
+		    run: mvn exec:java -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install"
+			
       - name: Run Tests
         run: mvn clean test
 
